@@ -4,7 +4,7 @@ import { mockedInfo } from "./data";
 
 function App() {
 	return (
-		<div>
+		<div className="max-w-[1200px] mx-auto">
 			<h1>Vite + React</h1>
 
 			<CounterButton />
