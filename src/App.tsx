@@ -1,5 +1,6 @@
-import { Card } from "./components/Card";
+import { CardList } from "./components/CardList";
 import CounterButton from "./components/CounterButton";
+import { mockedInfo } from "./data";
 
 function App() {
 	return (
@@ -7,7 +8,7 @@ function App() {
 			<h1>Vite + React</h1>
 
 			<CounterButton />
-			<Card />
+			<CardList items={mockedInfo} />
 		</div>
 	);
 }
