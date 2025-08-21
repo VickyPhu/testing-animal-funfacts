@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
+import { getAnimalActivity } from "./getAnimalActivity";
 
 describe("getAnimalActivity", () => {
 	afterEach(() => {
@@ -33,5 +34,11 @@ describe("getAnimalActivity", () => {
 		expect(getAnimalActivity("Penguin")).toBe(
 			"Penguins are resting after a long day 🌙"
 		);
+	});
+
+	test("returns sleeping at night", () => {
+		vi.useFakeTimers();
+		vi.setSystemTime(new Date(2025, 7, 21, 2, 0)); // 2am
+		expect(getAnimalActivity("Penguins")).toBe("Sleeping right now 💤");
 	});
 });
