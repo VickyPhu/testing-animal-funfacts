@@ -7,15 +7,31 @@ describe("getAnimalActivity", () => {
 
 	test("returns morning activity", () => {
 		vi.useFakeTimers();
-		vi.setSystemTime(new Date(2025, 7, 21, 9, 0)); // 9 o'clock
-        expect(getAnimalActivity("Penguin")).toBe(
-            "Penguins are diving and catching fish 🐟"
-        );
-        expect(getAnimalActivity("Tigers")).toBe(
-            "Tigers are patrolling their territory 🐾"
-        );
-        expect(getAnimalActivity("Pandas")).toBe(
-            "Pandas are munching on fresh bamboo 🎍"
-        );
+		vi.setSystemTime(new Date(2025, 7, 21, 9, 0)); // 9am
+		expect(getAnimalActivity("Penguin")).toBe(
+			"Penguins are diving and catching fish 🐟"
+		);
+		expect(getAnimalActivity("Tigers")).toBe(
+			"Tigers are patrolling their territory 🐾"
+		);
+		expect(getAnimalActivity("Pandas")).toBe(
+			"Pandas are munching on fresh bamboo 🎍"
+		);
+	});
+
+	test("returns afternoon activities", () => {
+		vi.useFakeTimers();
+		vi.setSystemTime(new Date(2025, 7, 21, 14, 0)); // 4pm
+		expect(getAnimalActivity("Penguin")).toBe(
+			"Penguins are socializing in the colony 🐧"
+		);
+	});
+
+	test("returns evening activities", () => {
+		vi.useFakeTimers();
+		vi.setSystemTime(new Date(2025, 7, 21, 19, 0)); // 7pm
+		expect(getAnimalActivity("Penguin")).toBe(
+			"Penguins are resting after a long day 🌙"
+		);
 	});
 });
