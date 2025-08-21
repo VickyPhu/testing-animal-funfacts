@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { AnimalsInfo } from "../data";
+import { getAnimalActivity } from "../utils/getAnimalActivity";
 
 interface Props {
 	item: AnimalsInfo;
@@ -7,6 +8,7 @@ interface Props {
 
 export function Card({ item }: Props) {
 	const [open, setOpen] = useState(false);
+	const currentActivity = getAnimalActivity(item.title);
 	return (
 		<div className="bg-blue-200 p-6 rounded mt-2">
 			<h2 className="text-3xl font-semibold text-center">{item.title}</h2>
@@ -25,6 +27,9 @@ export function Card({ item }: Props) {
 					{item.imageUrl && (
 						<img className="my-4" src={item.imageUrl} alt={item.title} />
 					)}
+					<p className="pb-2">
+						<strong>Current activity:</strong> {currentActivity}
+					</p>
 					{item.content.split("-").map((line, i) => (
 						<p key={i}>{i === 0 ? line : "- " + line}</p>
 					))}
