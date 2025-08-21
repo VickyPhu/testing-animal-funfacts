@@ -41,4 +41,10 @@ describe("getAnimalActivity", () => {
 		vi.setSystemTime(new Date(2025, 7, 21, 2, 0)); // 2am
 		expect(getAnimalActivity("Penguins")).toBe("Sleeping right now 💤");
 	});
+
+	test("returns unknown animal for invalid name", () => {
+		vi.useFakeTimers();
+		vi.setSystemTime(new Date(2025, 7, 21, 9, 0));
+		expect(getAnimalActivity("Dragon")).toBe("Unknown animal 🐾");
+	});
 });
