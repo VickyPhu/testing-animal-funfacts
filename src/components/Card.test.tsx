@@ -35,5 +35,12 @@ describe("Card", () => {
 		).toBeInTheDocument();
 		expect(screen.getByRole("img", { name: /Penguins/i })).toBeInTheDocument();
 		expect(button).toHaveTextContent("Close");
+
+		// Click to close
+		fireEvent.click(button);
+		expect(
+			screen.queryByText("Penguins are excellent divers")
+		).not.toBeInTheDocument();
+		expect(button).toHaveTextContent("Read More");
 	});
 });
