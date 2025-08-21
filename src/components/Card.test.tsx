@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import { AnimalsInfo } from "../data";
 import { Card } from "./Card";
@@ -23,5 +23,17 @@ describe("Card", () => {
 		expect(
 			screen.getByRole("button", { name: /Read More/i })
 		).toBeInTheDocument();
+	});
+	test("toggles content when clicking on button", () => {
+		render(<Card item={mockItem} />);
+		const button = screen.getByRole("button", { name: /Read More/i });
+
+		// Click to open
+		fireEvent.click(button);
+		expect(
+			screen.getByText("Penguins are excellent divers")
+		).toBeInTheDocument();
+		expect(screen.getByRole("img", { name: /Penguins/i })).toBeInTheDocument();
+		expect(button).toHaveTextContent("Close");
 	});
 });
