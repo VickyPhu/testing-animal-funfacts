@@ -8,7 +8,7 @@ interface Props {
 export function Card({ item }: Props) {
 	const [open, setOpen] = useState(false);
 	return (
-		<div className="bg-blue-200 p-6 rounded">
+		<div className="bg-blue-200 p-6 rounded mt-2">
 			<h2 className="text-3xl font-semibold text-center">{item.title}</h2>
 			<p className="text-center py-3">{item.description}</p>
 			<div className="flex justify-center items-center">

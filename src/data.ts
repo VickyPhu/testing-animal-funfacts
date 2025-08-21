@@ -27,7 +27,7 @@ export const mockedInfo: AnimalsInfo[] = [
 		id: "3",
 		title: "Pandas",
 		description: "Beloved for their black-and-white fur and bamboo diet.",
-		content: `Fun facts: - Bamboo Diet: 99% of their diet is bamboo. - Thumb-like Wrist Bone: Special bone works like a thumb to grip bamboo. - Cubs: Newborn pandas are tiny, about the size of a stick of butter! - Conservation: No longer endangered, but still vulnerable.`,
+		content: `Fun facts: - Bamboo Diet: 99% of their diet is bamboo. - Thumb like Wrist Bone: Special bone works like a thumb to grip bamboo. - Cubs: Newborn pandas are tiny, about the size of a stick of butter! - Conservation: No longer endangered, but still vulnerable.`,
 		imageUrl:
 			"https://cdn.pixabay.com/photo/2018/12/05/13/41/panda-3857754_1280.jpg",
 	},

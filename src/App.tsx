@@ -1,13 +1,10 @@
 import { CardList } from "./components/CardList";
-import CounterButton from "./components/CounterButton";
 import { mockedInfo } from "./data";
 
 function App() {
 	return (
 		<div className="max-w-[1200px] mx-auto">
-			<h1>Vite + React</h1>
-
-			<CounterButton />
+			<h1 className="text-5xl text-center font-semibold my-6">Fun facts about Animals</h1>
 			<CardList items={mockedInfo} />
 		</div>
 	);
