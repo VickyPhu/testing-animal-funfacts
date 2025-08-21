@@ -1,10 +1,15 @@
+type ActivitySlots = {
+	morning: string;
+	afternoon: string;
+	evening: string;
+};
 export interface AnimalsInfo {
 	id: string;
 	title: string;
 	description: string;
 	content: string;
 	imageUrl: string;
-	activities: {};
+	activities: ActivitySlots;
 }
 
 export const mockedInfo: AnimalsInfo[] = [
