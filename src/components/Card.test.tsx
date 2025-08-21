@@ -18,4 +18,10 @@ describe("Card", () => {
 		expect(screen.getByText("Penguins")).toBeInTheDocument();
 		expect(screen.getByText("Cute little birds")).toBeInTheDocument();
 	});
+	test("should show 'Read More' button initially", () => {
+		render(<Card item={mockItem} />);
+		expect(
+			screen.getByRole("button", { name: /Read More/i })
+		).toBeInTheDocument();
+	});
 });
