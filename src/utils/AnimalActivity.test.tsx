@@ -31,7 +31,7 @@ describe("getAnimalActivity", () => {
 	test("returns evening activities", () => {
 		vi.useFakeTimers();
 		vi.setSystemTime(new Date(2025, 7, 21, 19, 0)); // 7pm
-		expect(getAnimalActivity("Penguin")).toBe(
+		expect(getAnimalActivity("Penguins")).toBe(
 			"Penguins are resting after a long day 🌙"
 		);
 	});
