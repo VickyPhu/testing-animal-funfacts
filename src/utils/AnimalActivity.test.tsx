@@ -8,7 +8,7 @@ describe("getAnimalActivity", () => {
 	test("returns morning activity", () => {
 		vi.useFakeTimers();
 		vi.setSystemTime(new Date(2025, 7, 21, 9, 0)); // 9am
-		expect(getAnimalActivity("Penguin")).toBe(
+		expect(getAnimalActivity("Penguins")).toBe(
 			"Penguins are diving and catching fish 🐟"
 		);
 		expect(getAnimalActivity("Tigers")).toBe(
@@ -21,8 +21,8 @@ describe("getAnimalActivity", () => {
 
 	test("returns afternoon activities", () => {
 		vi.useFakeTimers();
-		vi.setSystemTime(new Date(2025, 7, 21, 14, 0)); // 4pm
-		expect(getAnimalActivity("Penguin")).toBe(
+		vi.setSystemTime(new Date(2025, 7, 21, 14, 0)); // 2pm
+		expect(getAnimalActivity("Penguins")).toBe(
 			"Penguins are socializing in the colony 🐧"
 		);
 	});
