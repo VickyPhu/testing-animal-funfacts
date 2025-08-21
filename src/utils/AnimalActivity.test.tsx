@@ -36,7 +36,7 @@ describe("getAnimalActivity", () => {
 		);
 	});
 
-	test("returns sleeping at night", () => {
+	test("returns sleeping outside time slots", () => {
 		vi.useFakeTimers();
 		vi.setSystemTime(new Date(2025, 7, 21, 2, 0)); // 2am
 		expect(getAnimalActivity("Penguins")).toBe("Sleeping right now 💤");
