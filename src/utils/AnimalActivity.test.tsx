@@ -47,4 +47,22 @@ describe("getAnimalActivity", () => {
 		vi.setSystemTime(new Date(2025, 7, 21, 9, 0));
 		expect(getAnimalActivity("Dragon")).toBe("Unknown animal 🐾");
 	});
+
+	test("returns unknown activity if slot is missing", () => {
+		vi.useFakeTimers();
+		vi.setSystemTime(new Date(2025, 7, 21, 9, 0)); // Check for morning activity
+		expect(getAnimalActivity("Alpacas")).toBe("Unknown activity");
+	});
+
+	test("returns unknown activity if slot is missing", () => {
+		vi.useFakeTimers();
+		vi.setSystemTime(new Date(2025, 7, 21, 13, 0)); // Check for afternoon activity
+		expect(getAnimalActivity("Bunnies")).toBe("Unknown activity");
+	});
+
+	test("returns unknown activity if slot is missing", () => {
+		vi.useFakeTimers();
+		vi.setSystemTime(new Date(2025, 7, 21, 19, 0)); // Check for evening activity
+		expect(getAnimalActivity("Koalas")).toBe("Unknown activity");
+	});
 });
