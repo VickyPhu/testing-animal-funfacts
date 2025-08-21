@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import { AnimalsInfo } from "../data";
 import { Card } from "./Card";
 
+// Mocked data for the test
 const mockItem: AnimalsInfo = {
 	id: "1",
 	title: "Penguins",
@@ -12,12 +13,14 @@ const mockItem: AnimalsInfo = {
 		"https://cdn.pixabay.com/photo/2024/05/09/22/54/penguin-8751952_1280.jpg",
 };
 
+// Renders card with title and description
 describe("Card", () => {
 	test("renders title and description", () => {
 		render(<Card item={mockItem} />);
 		expect(screen.getByText("Penguins")).toBeInTheDocument();
 		expect(screen.getByText("Cute little birds")).toBeInTheDocument();
 	});
+	// Render button with 'Read More' text initially
 	test("should show 'Read More' button initially", () => {
 		render(<Card item={mockItem} />);
 		expect(
