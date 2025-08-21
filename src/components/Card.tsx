@@ -8,16 +8,18 @@ interface Props {
 export function Card({ item }: Props) {
 	const [open, setOpen] = useState(false);
 	return (
-		<div className="bg-blue-200 p-4 rounded">
+		<div className="bg-blue-200 p-6 rounded">
 			<h2 className="text-3xl font-semibold text-center">{item.title}</h2>
-			<p>{item.description}</p>
-			<button onClick={() => setOpen(!open)}>
+			<p className="text-center py-3">{item.description}</p>
+            <div className="flex justify-center items-center">
+			<button className="bg-pink-100 px-4 py-2 rounded-lg hover:bg-pink-200" onClick={() => setOpen(!open)}>
 				{open ? "Close" : "Read More"}
 			</button>
+            </div>
 
 			{open && (
 				<div>
-					{item.imageUrl && <img src={item.imageUrl} alt={item.title} />}
+					{item.imageUrl && <img className="my-4" src={item.imageUrl} alt={item.title} />}
 					<p>{item.content}</p>
 				</div>
 			)}
