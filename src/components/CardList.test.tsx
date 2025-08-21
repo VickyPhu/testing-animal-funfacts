@@ -24,7 +24,23 @@ describe("CardList", () => {
 		fireEvent.click(buttons[0]);
 
 		// Show content on the first card
-		expect(screen.getByText(mockedInfo[0].content)).toBeInTheDocument();
+		// Split content in rows and trim whitespace
+		const lines = mockedInfo[0].content
+			.split("-")
+			.map((line, i) => (i === 0 ? line : "- " + line)) // put back "-" on everything except the first line
+			.map((line) => line.trim()) // remove space
+			.filter((line) => line.length > 0); // remove empty rows
+
+		// Check that every row is in the DOM
+		lines.forEach((line) => {
+			expect(
+				screen.getByText(
+					(content) =>
+						content?.replace(/\s+/g, " ").trim() ===
+						line.replace(/\s+/g, " ").trim()
+				)
+			).toBeInTheDocument();
+		});
 
 		// The other cards content should not be shown yet
 		expect(screen.queryByText(mockedInfo[1].content)).not.toBeInTheDocument();
