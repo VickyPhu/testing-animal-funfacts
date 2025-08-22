@@ -11,6 +11,11 @@ const mockItem: AnimalsInfo = {
 	content: "Penguins are excellent divers",
 	imageUrl:
 		"https://cdn.pixabay.com/photo/2024/05/09/22/54/penguin-8751952_1280.jpg",
+	activities: {
+		morning: "",
+		afternoon: "",
+		evening: "",
+	},
 };
 
 // Renders card with title and description
