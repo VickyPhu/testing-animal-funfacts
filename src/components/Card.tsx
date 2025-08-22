@@ -30,8 +30,11 @@ export function Card({ item }: Props) {
 					<p className="pb-2">
 						<strong>Current activity:</strong> {currentActivity}
 					</p>
-					{item.content.split("-").map((line, i) => (
-						<p key={i}>{i === 0 ? line : "- " + line}</p>
+					{item.content.map((fact, i) => (
+						<p key={i}>
+							<strong>{fact.title}: </strong>
+							{fact.text}
+						</p>
 					))}
 				</div>
 			)}
