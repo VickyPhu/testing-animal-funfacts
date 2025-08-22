@@ -23,27 +23,32 @@ describe("CardList", () => {
 		// Click on the button on the first card
 		fireEvent.click(buttons[0]);
 
-		// Show content on the first card
-		// Split content in rows and trim whitespace
-		const lines = mockedInfo[0].content
-			.split("-")
-			.map((line, i) => (i === 0 ? line : "- " + line)) // put back "-" on everything except the first line
-			.map((line) => line.trim()) // remove space
-			.filter((line) => line.length > 0); // remove empty rows
+		// Check that the first cards content is rendered
+		mockedInfo[0].content.forEach((fact) => {
+			// Check for title
+			if (fact.title) {
+				expect(
+					screen.getByText(fact.title, { exact: false })
+				).toBeInTheDocument();
+			}
 
-		// Check that every row is in the DOM
-		lines.forEach((line) => {
-			expect(
-				screen.getByText(
-					(content) =>
-						content?.replace(/\s+/g, " ").trim() ===
-						line.replace(/\s+/g, " ").trim()
-				)
-			).toBeInTheDocument();
+			// Check for text
+			if (fact.text) {
+				expect(
+					screen.getByText(fact.text, { exact: false })
+				).toBeInTheDocument();
+			}
 		});
 
-		// The other cards content should not be shown yet
-		expect(screen.queryByText(mockedInfo[1].content)).not.toBeInTheDocument();
-		expect(screen.queryByText(mockedInfo[2].content)).not.toBeInTheDocument();
+		// Check that the other cards content doesn't open
+		mockedInfo.slice(1).forEach((animal) => {
+			animal.content.forEach((fact) => {
+				if (fact.text) {
+					expect(
+						screen.queryByText(fact.text, { exact: false })
+					).not.toBeInTheDocument();
+				}
+			});
+		});
 	});
 });
